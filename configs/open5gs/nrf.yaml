@@ -1,11 +1,11 @@
 logger:
   file:
-    path: /var/log/open5gs/nrf.log
+    path: /dev/stdout
 #  level: info   # fatal|error|warn|info(default)|debug|trace
 
 global:
   max:
-    ue: 1024  # The number of UE can be increased depending on memory size.
+    ue: 64  # The number of UE can be increased depending on memory size.
 #    peer: 64
 
 nrf:
