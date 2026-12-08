@@ -1,0 +1,22 @@
+services:
+  mongodb:
+    image: mongo:${MONGO_TAG}
+    container_name: mongodb
+    volumes: 
+      - mongodb_data:/data/db
+    networks:
+      sbi:
+        ipv4_address: 10.10.5.100 
+
+volumes: 
+  mongodb_data: 
+
+
+networks:
+  sbi:
+    driver: bridge
+    driver_opts: 
+       com.docker.network.bridge.name: "br-sbi"
+    ipam:
+      config:
+        - subnet: 10.10.5.0/24
