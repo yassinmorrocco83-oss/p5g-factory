@@ -2,11 +2,11 @@ services:
   mongodb:
     image: mongo:${MONGO_TAG}
     container_name: mongodb
-    volumes: 
+    volumes:
       - mongodb_data:/data/db
     networks:
       sbi:
-        ipv4_address: 10.10.5.100 
+        ipv4_address: 10.10.5.100
 
   nrf:
     image: p5g/open5gs
@@ -18,21 +18,25 @@ services:
       sbi:
         ipv4_address: 10.10.5.10
 
+  udr:
+    image: p5g/open5gs
+    container_name: udr
+    command: ["open5gs-udrd", "-c", "/etc/open5gs/udr.yaml"]
+    volumes:
+      - ./configs/open5gs/udr.yaml:/etc/open5gs/udr.yaml:ro
+    networks:
+      sbi:
+        ipv4_address: 10.10.5.20
 
 
 
-
-
-
-
-volumes: 
-  mongodb_data: 
-
+volumes:
+  mongodb_data:
 
 networks:
   sbi:
     driver: bridge
-    driver_opts: 
+    driver_opts:
        com.docker.network.bridge.name: "br-sbi"
     ipam:
       config:
