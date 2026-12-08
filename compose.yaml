@@ -38,6 +38,17 @@ services:
       sbi:
         ipv4_address: 10.10.5.12
 
+  ausf:
+    image: p5g/open5gs
+    container_name: ausf
+    command: ["open5gs-ausfd", "-c", "/etc/open5gs/ausf.yaml"]
+    volumes:
+      - ./configs/open5gs/ausf.yaml:/etc/open5gs/ausf.yaml:ro
+    networks:
+      sbi:
+        ipv4_address: 10.10.5.11
+
+
 
 volumes:
   mongodb_data:
