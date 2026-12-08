@@ -28,6 +28,15 @@ services:
       sbi:
         ipv4_address: 10.10.5.20
 
+  udm:
+    image: p5g/open5gs
+    container_name: udm
+    command: ["open5gs-udmd", "-c", "/etc/open5gs/udm.yaml"]
+    volumes:
+      - ./configs/open5gs/udm.yaml:/etc/open5gs/udm.yaml:ro
+    networks:
+      sbi:
+        ipv4_address: 10.10.5.12
 
 
 volumes:
