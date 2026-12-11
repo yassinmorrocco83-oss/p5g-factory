@@ -19,10 +19,10 @@ pcf:
          - uri: http://10.10.5.10:7777
 #      scp:
 #        - uri: http://127.0.0.200:7777
-  metrics:
-    server:
-      - address: 10.10.9.13
-        port: 9090
+#  metrics:
+#    server:
+#      - address: 10.10.9.13
+#        port: 9090
 
 ################################################################################
 # QoS Profile Mapping (Npcf_PolicyAuthorization / TS 29.514)
