@@ -25,7 +25,13 @@ smf:
     client:
       upf:
         - address: 10.10.4.7
+          dnn:
+            - iot
+            - ctrl
         - address: 10.10.4.8
+          dnn:
+            - internet
+
   gtpc:
     server:
       - address: 10.10.4.4
@@ -36,6 +42,22 @@ smf:
     server:
       - address: 10.10.9.4
         port: 9090
+                    
+  info:
+    - s_nssai:
+        - sst: 1
+          sd: "000001"
+          dnn:
+            - internet
+        - sst: 2
+          sd: "000001"
+          dnn:
+            - ctrl
+        - sst: 3
+          sd: "000001"
+          dnn:
+            - iot
+                     
   session:
     - subnet: 10.45.0.0/16
       gateway: 10.45.0.1
