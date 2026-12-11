@@ -47,9 +47,90 @@ services:
     networks:
       sbi:
         ipv4_address: 10.10.5.11
+               
+                   
+  pcf:
+    image: p5g/open5gs
+    container_name: pcf
+    command: ["open5gs-pcfd", "-c", "/etc/open5gs/pcf.yaml"]
+    volumes:
+      - ./configs/open5gs/pcf.yaml:/etc/open5gs/pcf.yaml:ro
+    networks:
+      sbi:
+        ipv4_address: 10.10.5.13
 
-
-
+  nssf:
+    image: p5g/open5gs
+    container_name: nssf
+    command: ["open5gs-nssfd", "-c", "/etc/open5gs/nssf.yaml"]
+    volumes:
+      - ./configs/open5gs/nssf.yaml:/etc/open5gs/nssf.yaml:ro
+    networks:
+      sbi:
+        ipv4_address: 10.10.5.14
+           
+                 
+  amf:
+    image: p5g/open5gs
+    container_name: amf
+    command: ["open5gs-amfd", "-c", "/etc/open5gs/amf.yaml"]
+    volumes:
+      - ./configs/open5gs/amf.yaml:/etc/open5gs/amf.yaml:ro
+    networks:
+      sbi:
+        ipv4_address: 10.10.5.5
+      n2:
+        ipv4_address: 10.10.2.5
+                 
+      
+  smf:
+    image: p5g/open5gs
+    container_name: smf
+    command: ["open5gs-smfd", "-c", "/etc/open5gs/smf.yaml"]
+    volumes:
+      - ./configs/open5gs/smf.yaml:/etc/open5gs/smf.yaml:ro
+    networks:
+      sbi:
+        ipv4_address: 10.10.5.4
+      n4: 
+        ipv4_address: 10.10.4.4   
+  
+  upf-central:
+    image: p5g/open5gs
+    container_name: upf-central
+    command: ["open5gs-upfd", "-c", "/etc/open5gs/upf.yaml"]
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/open5gs/upf-central.yaml:/etc/open5gs/upf.yaml:ro
+    networks:
+      n4:
+        ipv4_address: 10.10.4.8
+      n3:
+        ipv4_address: 10.10.3.8
+      n6-central:
+        ipv4_address: 10.10.7.8 
+          
+  upf-edge:
+    image: p5g/open5gs
+    container_name: upf-edge
+    command: ["open5gs-upfd", "-c", "/etc/open5gs/upf.yaml"]
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/open5gs/upf-edge.yaml:/etc/open5gs/upf.yaml:ro
+    networks:
+      n4:
+        ipv4_address: 10.10.4.7
+      n3:
+        ipv4_address: 10.10.3.7
+      n6-edge:          
+        ipv4_address: 10.10.6.7        
+             
 volumes:
   mongodb_data:
 
@@ -61,3 +142,45 @@ networks:
     ipam:
       config:
         - subnet: 10.10.5.0/24
+                  
+  n2:
+    driver: bridge
+    driver_opts:
+      com.docker.network.bridge.name: "br-n2"
+    ipam:
+      config:
+        - subnet: 10.10.2.0/24         
+               
+  
+  n3:
+    driver: bridge
+    driver_opts:
+      com.docker.network.bridge.name: "br-n3"
+    ipam:
+      config:
+        - subnet: 10.10.3.0/24
+
+                    
+  n4:
+    driver: bridge
+    driver_opts:
+      com.docker.network.bridge.name: "br-n4"
+    ipam:
+      config:
+        - subnet: 10.10.4.0/24
+        
+  n6-central:
+    driver: bridge
+    driver_opts:
+      com.docker.network.bridge.name: "br-n6c"
+    ipam:
+      config:
+        - subnet: 10.10.7.0/24
+      
+  n6-edge:
+    driver: bridge
+    driver_opts:
+      com.docker.network.bridge.name: "br-n6e"
+    ipam:
+      config:
+        - subnet: 10.10.6.0/24        
