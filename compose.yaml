@@ -99,6 +99,7 @@ services:
     image: p5g/open5gs
     container_name: upf-central
     command: ["open5gs-upfd", "-c", "/etc/open5gs/upf.yaml"]
+    entrypoint: ["/usr/local/bin/upf-entrypoint.sh"]    
     cap_add:
       - NET_ADMIN
     devices:
@@ -130,7 +131,22 @@ services:
         ipv4_address: 10.10.3.7
       n6-edge:          
         ipv4_address: 10.10.6.7        
-             
+          
+  gnb:
+    image: p5g/ueransim
+    container_name: gnb
+    command: ["nr-gnb", "-c", "/etc/ueransim/gnb.yaml"]
+    cap_add:
+      - NET_ADMIN
+    volumes:
+      - ./configs/ueransim/gnb.yaml:/etc/ueransim/gnb.yaml:ro
+    networks:
+      ran:
+        ipv4_address: 10.10.1.10
+      n2:
+        ipv4_address: 10.10.2.10
+      n3:
+        ipv4_address: 10.10.3.10               
 volumes:
   mongodb_data:
 
@@ -184,3 +200,13 @@ networks:
     ipam:
       config:
         - subnet: 10.10.6.0/24        
+           
+            
+  ran:
+    driver: bridge
+    internal: true
+    driver_opts:
+      com.docker.network.bridge.name: "br-ran"
+    ipam:
+      config:
+        - subnet: 10.10.1.0/24
