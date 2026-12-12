@@ -4,6 +4,7 @@ services:
     container_name: mongodb
     volumes:
       - mongodb_data:/data/db
+      - ./tools/open5gs-dbctl:/usr/local/bin/open5gs-dbctl:ro
     networks:
       sbi:
         ipv4_address: 10.10.5.100
@@ -146,7 +147,22 @@ services:
       n2:
         ipv4_address: 10.10.2.10
       n3:
-        ipv4_address: 10.10.3.10               
+        ipv4_address: 10.10.3.10                
+       
+  ue-tablet:
+    image: p5g/ueransim
+    container_name: ue-tablet
+    command: ["nr-ue", "-c", "/etc/ueransim/ue-tablet.yaml"]
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/ueransim/ue-tablet.yaml:/etc/ueransim/ue-tablet.yaml:ro
+    networks:
+      ran:
+        ipv4_address: 10.10.1.21        
+             
 volumes:
   mongodb_data:
 
