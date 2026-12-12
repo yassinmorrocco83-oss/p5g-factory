@@ -34,10 +34,10 @@ smf:
 
   gtpc:
     server:
+       - address: 10.10.4.4
+  gtpu:
+    server:
       - address: 10.10.4.4
- # gtpu:
- #   server:
- #     - address: 127.0.0.4
 #  metrics:
 #    server:
 #      - address: 10.10.9.4
