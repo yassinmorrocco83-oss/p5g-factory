@@ -59,6 +59,16 @@ services:
     networks:
       sbi:
         ipv4_address: 10.10.5.13
+         
+  bsf:
+    image: p5g/open5gs
+    container_name: bsf
+    command: ["open5gs-bsfd", "-c", "/etc/open5gs/bsf.yaml"]
+    volumes:
+      - ./configs/open5gs/bsf.yaml:/etc/open5gs/bsf.yaml:ro
+    networks:
+      sbi:
+        ipv4_address: 10.10.5.15       
 
   nssf:
     image: p5g/open5gs
